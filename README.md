@@ -1,4 +1,5 @@
 # TrustCurve
+ HEAD
 
 *"The payout is real. The proof isn't."*
 
@@ -51,3 +52,6 @@ Run the tests: `python3 -m unittest discover -s tests -v`
 | `PROGRESS.md` | Honest status list |
 
 Decision support only - not financial or legal advice. It does not name or accuse individuals.
+
+TrustCurve is an AI-powered trust and verification platform designed to help users evaluate the reliability, authenticity, and credibility of digital information. It aims to improve online safety by identifying potential risks and providing users with insights to make informed decisions.
+18cbad95b2df5c1ea3db62182d2012d57fd4fd7e
