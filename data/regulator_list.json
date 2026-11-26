@@ -1,0 +1,40 @@
+{
+  "last_updated": "2026-11-09",
+  "note": "Curated, dated list built only from the sources named in PROBLEM_STATEMENT.md. It is NOT a complete registry. If a name is not here the result is 'unknown', never 'safe'. Verify on rbi.org.in and sebi.gov.in.",
+  "entries": [
+    {
+      "name": "Shivam Associates",
+      "aliases": ["Acumen", "Shivam Associates Acumen"],
+      "status": "flagged_unregistered",
+      "label": "reported as not registered",
+      "detail": "Verification with RBI/SEBI reportedly showed this entity was not registered as an authorised financial institution. An FIR was registered under the BUDS Act 2019 and the KPID Act 2004. These are allegations under investigation, not a conviction.",
+      "source": "https://allaboutbelgaum.com/news/shivam-associates-scam-cid-to-probe-as-belagavi-police-intensify-4500-crore-investigation/",
+      "updated": "2026-11-09"
+    },
+    {
+      "name": "Apex Bizcorp LLP",
+      "aliases": ["Apex Biz Corp", "Apex Bizcorp"],
+      "status": "under_investigation",
+      "label": "complaint under investigation",
+      "detail": "Investors have complained of unpaid returns after initial payments; the case is reported as under investigation. Our sources do not state its registration status, so authorisation is unconfirmed.",
+      "source": "https://the420.in/belagavi-investment-fraud-apex-bizcorp-165-crore-3500-investors/",
+      "updated": "2026-11-09"
+    },
+    {
+      "name": "Adityaraj Capital",
+      "aliases": [],
+      "status": "under_investigation",
+      "label": "reported by media",
+      "detail": "Media reports describe it promising doubling of money in 15 months. Our sources do not state its registration status, so authorisation is unconfirmed.",
+      "source": "https://kannada.asianetnews.com/karnataka-districts/belagavi-next-big-scam-adityaraj-capital-lures-investors-60-percent-annual-returns-after-shivam-associates-fraud-gdp/articleshow-qg0ve9t",
+      "updated": "2026-11-09"
+    }
+  ],
+  "laws": [
+    {"name": "Banning of Unregulated Deposit Schemes (BUDS) Act, 2019", "use": "Prohibits unregulated deposit collection; basis of the Shivam Associates FIR."},
+    {"name": "Karnataka Protection of Interest of Depositors in Financial Establishments (KPID) Act, 2004", "use": "State-level protection of depositors; used in the Shivam and Apex cases."},
+    {"name": "Prize Chits and Money Circulation Schemes (Banning) Act, 1978", "use": "Used in the 2010 Mysore case."},
+    {"name": "Bharatiya Nyaya Sanhita, 2023 - section 318 (cheating)", "use": "Charge used in fraud FIRs."},
+    {"name": "Information Technology Act, 2000 - section 66C / 66D", "use": "Identity theft and cheating by personation using a computer resource."}
+  ]
+}

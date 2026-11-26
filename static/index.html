@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrustCurve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">TC</div>
+      <div>
+        <h1>TrustCurve</h1>
+        <p class="tag" data-i18n="tagline">The payout is real. The proof isn't.</p>
+      </div>
+    </div>
+    <label class="lang">
+      <span class="sr">Language</span>
+      <select id="lang">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="mr">मराठी</option>
+      </select>
+    </label>
+  </div>
+  <nav class="wrap tabs" id="tabs">
+    <button class="tab active" data-tab="check" data-i18n="tab_check">Check a scheme</button>
+    <button class="tab" data-tab="reports" data-i18n="tab_reports">Community reports</button>
+    <button class="tab" data-tab="register" data-i18n="tab_register">Incident register</button>
+    <button class="tab" data-tab="about" data-i18n="tab_about">How it works</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ TAB 1: CHECK ============ -->
+  <section id="tab-check" class="panel active">
+    <div class="intro card">
+      <h2 data-i18n="check_title">Got paid by a high-return scheme? Check before you deposit more.</h2>
+      <p data-i18n="check_intro">Tell us what happened, in order. TrustCurve places the scheme on a five-stage timeline and tells you whether your payout looks like evidence or bait. We never ask for bank logins, OTPs, PAN or Aadhaar.</p>
+    </div>
+
+    <form id="check-form" class="card" novalidate>
+      <div class="grid2">
+        <label>
+          <span data-i18n="f_name">Scheme / company name (optional)</span>
+          <input id="entity" type="text" maxlength="80" placeholder="e.g. a company, app or group name">
+        </label>
+        <label>
+          <span data-i18n="f_ref">Who told you about it?</span>
+          <select id="referral">
+            <option value="none">Nobody / found it myself</option>
+            <option value="family">Family member</option>
+            <option value="friend">Friend or neighbour</option>
+            <option value="colleague">Colleague</option>
+            <option value="agent">Local agent</option>
+            <option value="group">WhatsApp / Telegram group</option>
+            <option value="ad">Online advertisement</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        <span data-i18n="f_promise">What was promised to you? (copy the message if you can)</span>
+        <textarea id="promise" rows="3" maxlength="1000" placeholder='e.g. "Double your money in 15 months" or "4% per month guaranteed"'></textarea>
+      </label>
+
+      <fieldset>
+        <legend data-i18n="f_timeline">What happened, in order</legend>
+        <div id="rows"></div>
+        <button type="button" id="add-row" class="btn ghost small" data-i18n="add_event">+ Add event</button>
+      </fieldset>
+
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="pressured"> <span data-i18n="f_pressured">I am being rushed ("limited time", "last slots")</span></label>
+        <label class="check"><input type="checkbox" id="borrowing"> <span data-i18n="f_borrow">I would have to borrow money to pay</span></label>
+      </div>
+
+      <div class="examples">
+        <span class="muted" data-i18n="try_example">Try an example:</span>
+        <button type="button" class="btn ghost small" data-example="bait">Small payout, then a big ask</button>
+        <button type="button" class="btn ghost small" data-example="blocked">Withdrawal blocked, fee asked</button>
+        <button type="button" class="btn ghost small" data-example="early">Only promised so far</button>
+      </div>
+
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <button class="btn primary" type="submit" data-i18n="btn_check">Check my situation</button>
+    </form>
+
+    <div id="result" hidden></div>
+  </section>
+
+  <!-- ============ TAB 2: REPORTS ============ -->
+  <section id="tab-reports" class="panel">
+    <div class="card">
+      <h2 data-i18n="rep_title">Community reports</h2>
+      <p class="muted">Anonymous reports from participants. Reports are allegations, not proven facts. Never write personal names or phone numbers. Newer reports count more than older ones, and a scheme needs reports from at least 3 different people before they add much weight.</p>
+      <form id="search-form" class="inline">
+        <input id="search-entity" type="text" maxlength="80" placeholder="Search a scheme name">
+        <button class="btn ghost" type="submit">Search</button>
+        <button class="btn ghost" type="button" id="search-all">Show latest</button>
+      </form>
+      <div id="report-summary"></div>
+      <div id="report-list"></div>
+    </div>
+
+    <div class="grid2 stretch">
+      <form id="report-form" class="card" novalidate>
+        <h3>Send an anonymous report</h3>
+        <label><span>Scheme name</span><input id="r-entity" type="text" maxlength="80" required></label>
+        <label><span>What happened?</span><select id="r-type"></select></label>
+        <label><span>Date it happened</span><input id="r-date" type="date" required></label>
+        <label><span>Short note (optional, max 300 characters, no personal names)</span>
+          <textarea id="r-note" rows="2" maxlength="300"></textarea></label>
+        <p id="report-msg" class="msg" hidden></p>
+        <button class="btn primary" type="submit">Submit report</button>
+      </form>
+
+      <form id="appeal-form" class="card" novalidate>
+        <h3>Appeal or correct an entry</h3>
+        <p class="muted">If a scheme or report here is wrong or unfair, tell us. Requests are saved for review.</p>
+        <label><span>Scheme name</span><input id="a-entity" type="text" maxlength="80" required></label>
+        <label><span>What should be corrected?</span><textarea id="a-msg" rows="3" maxlength="600" required></textarea></label>
+        <p id="appeal-msg" class="msg" hidden></p>
+        <button class="btn ghost" type="submit">Send correction request</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3: REGISTER ============ -->
+  <section id="tab-register" class="panel">
+    <div class="card">
+      <h2 data-i18n="reg_title">Public incident register</h2>
+      <p class="muted" id="reg-stats"></p>
+      <p class="muted">Built from public news reports in the problem statement. Cases are FIRs, complaints or investigations - allegations, not convictions. Amounts are preliminary and differ between sources. The "Stage" column is our reading of the report, left blank where the report does not say.</p>
+      <div class="inline">
+        <input id="reg-filter" type="text" placeholder="Filter by name, place or word">
+        <select id="reg-stage">
+          <option value="">Any stage</option>
+          <option value="S0">S0 Promise</option><option value="S1">S1 Bait payout</option>
+          <option value="S2">S2 Escalation</option><option value="S3">S3 Withdrawal friction</option>
+          <option value="S4">S4 Exit</option>
+        </select>
+      </div>
+      <div class="table-wrap"><table id="reg-table">
+        <thead><tr><th>ID</th><th>Scheme</th><th>Place</th><th>Year</th><th>Amount (reported)</th><th>Stage</th><th>Source</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4: ABOUT ============ -->
+  <section id="tab-about" class="panel">
+    <div class="card">
+      <h2 data-i18n="about_title">Why a real payout is not proof</h2>
+      <p>In these schemes the first payouts are real. They are paid from newer members' deposits, because the payout is what builds trust. The largest losses happen after that first payout, when a convinced person deposits a much bigger amount - often borrowed.</p>
+      <ol class="cycle">
+        <li><b>S0 Promise</b> - a fixed, high return is promised.</li>
+        <li><b>S1 Bait payout</b> - the first small payouts really arrive.</li>
+        <li><b>S2 Escalation</b> - you are encouraged to deposit far more, and to bring others.</li>
+        <li><b>S3 Withdrawal friction</b> - a "tax / clearance / security deposit" is demanded.</li>
+        <li><b>S4 Exit</b> - the app or group disappears.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>How the Escalation-Risk Index (0-100) is made</h3>
+      <p>Points are added for each reason you can see in your result:</p>
+      <ul>
+        <li><b>Promise</b> (up to 30): how high the implied yearly return is, and words like "guaranteed" or "double".</li>
+        <li><b>Bait payout</b> (10): you were paid by a scheme with an implausible promise.</li>
+        <li><b>Escalation ratio</b> (up to 25): how much you are asked to pay compared with your last payout.</li>
+        <li><b>Pressure</b> (up to 15): trusted introducer, group/ad, being rushed, borrowing.</li>
+        <li><b>Authorisation</b> (up to 20): is the entity known to be allowed to collect deposits?</li>
+        <li><b>Corroboration</b> (up to 20): the public register plus time-decayed community reports.</li>
+      </ul>
+      <p><b>Safety rules:</b> a payout never lowers the score; the tool never says "safe"; if a name is not in our small list the result is "unknown", not "fine".</p>
+    </div>
+    <div class="card">
+      <h3>Laws referred to</h3>
+      <ul id="laws"></ul>
+      <p class="muted">If you have already paid: call <b>1930</b> and file at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. Check registration on <a href="https://www.rbi.org.in" target="_blank" rel="noopener">rbi.org.in</a> and <a href="https://www.sebi.gov.in" target="_blank" rel="noopener">sebi.gov.in</a>.</p>
+      <p class="muted">TrustCurve is decision support, not financial or legal advice. It does not name or accuse any individual.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>TrustCurve - student project (3rd semester, AI &amp; ML). Built from the TrustCurve problem statement. Kannada and Marathi text is machine-drafted and needs native-speaker review.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
